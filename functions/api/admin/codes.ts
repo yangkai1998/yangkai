@@ -57,7 +57,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const count = integerWithin(body.count, 1, 1, 200)
   const validDays = integerWithin(body.validDays, 7, 1, 365)
   const maxCompletions = integerWithin(body.maxCompletions, 3, 1, 100)
-  const maxRedemptions = integerWithin(body.maxRedemptions, 1, 1, 10)
+  const maxRedemptions = integerWithin(body.maxRedemptions, 1, 1, 1000)
   const orderRef = typeof body.orderRef === 'string' ? body.orderRef.trim().slice(0, 100) : ''
   const expiresAt =
     typeof body.expiresAt === 'string' && !Number.isNaN(new Date(body.expiresAt).getTime())

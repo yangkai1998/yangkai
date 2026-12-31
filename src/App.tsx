@@ -6,6 +6,7 @@ import {
   createCompletionKey,
   getAccessSession,
   isDemoMode,
+  logoutAccess,
   recordQuizCompletion,
   redeemAccessCode,
   type AccessSession,
@@ -152,10 +153,12 @@ function AccessGate({ onUnlock }: { onUnlock: (session: AccessSession) => void }
 function Intro({
   onStart,
   onResume,
+  onSwitchCode,
   session,
 }: {
   onStart: () => void
   onResume: (() => void) | null
+  onSwitchCode: () => void
   session: AccessSession
 }) {
   const hasAttempts = session.remainingCompletions > 0
@@ -212,6 +215,11 @@ function Intro({
             <span className="attempt-note">
               当前卡密还可完成 {session.remainingCompletions} 次测试
             </span>
+          )}
+          {!isDemoMode && (
+            <button className="text-cta" onClick={onSwitchCode}>
+              换一张卡密
+            </button>
           )}
         </div>
         <p className="quiet-note">
@@ -623,6 +631,18 @@ function QuizApp() {
     }
   }, [])
 
+  const switchCode = async () => {
+    await logoutAccess()
+    localStorage.removeItem(STORAGE.progress)
+    localStorage.removeItem(STORAGE.result)
+    localStorage.removeItem(STORAGE.pendingCompletion)
+    setSavedAnswers([])
+    setResult(null)
+    setSession(null)
+    setStage('gate')
+    window.scrollTo(0, 0)
+  }
+
   const startFresh = () => {
     if (!session || session.remainingCompletions <= 0) return
     localStorage.removeItem(STORAGE.progress)
@@ -676,6 +696,7 @@ function QuizApp() {
       <Intro
         onStart={startFresh}
         onResume={savedAnswers.length ? () => setStage('quiz') : null}
+        onSwitchCode={switchCode}
         session={session}
       />
     )

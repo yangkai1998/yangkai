@@ -34,7 +34,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
     update.max_completions = value
   }
   if ('maxRedemptions' in body) {
-    const value = positiveInteger(body.maxRedemptions, 10)
+    const value = positiveInteger(body.maxRedemptions, 1000)
     if (!value) return json({ ok: false, error: 'invalid_max_redemptions' }, 400)
     update.max_redemptions = value
   }

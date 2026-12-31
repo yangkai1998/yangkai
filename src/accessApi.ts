@@ -134,3 +134,11 @@ export function createCompletionKey(): string {
   }
   return `result_${Date.now()}_${Math.random().toString(36).slice(2, 14)}`
 }
+
+export async function logoutAccess(): Promise<void> {
+  try {
+    await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' })
+  } catch {
+    // 本地状态仍会清除，服务端会话到期后自动失效
+  }
+}

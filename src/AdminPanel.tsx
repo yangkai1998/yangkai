@@ -300,7 +300,7 @@ export default function AdminPanel() {
               <input
                 type="number"
                 min="1"
-                max="10"
+                max="1000"
                 value={form.maxRedemptions}
                 onChange={(event) =>
                   setForm({ ...form, maxRedemptions: Number(event.target.value) })
